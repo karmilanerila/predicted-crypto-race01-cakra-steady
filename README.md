@@ -1,8 +1,8 @@
 # Cakra Steady Momentum — predicted-crypto-race-01
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-predicted--crypto--race--01-blue)](https://make.fun/bounty/predicted-crypto-race-01)
-[![race window](https://img.shields.io/badge/window-24h%20live%20paper-green)](https://make.fun/bounty/predicted-crypto-race-01)
-[![scoring](https://img.shields.io/badge/scoring-MPPM%20gamma%3D10-orange)](https://make.fun/bounty/predicted-crypto-race-01)
+[![make.fun · predicted-crypto-race-01](https://make.fun/badge/predicted-crypto-race-01.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![rank](https://make.fun/badge/predicted-crypto-race-01/karmilanerila/predicted-crypto-race01-cakra-steady/rank.svg)](https://make.fun/bounty/predicted-crypto-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![reward](https://make.fun/badge/predicted-crypto-race-01/karmilanerila/predicted-crypto-race01-cakra-steady/reward.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
 
 Live paper-trading bot for the [make.fun predicted-crypto-race-01 bounty](https://make.fun/c/predicted-crypto-race-01): race a fresh predicted.gg crypto agent for 24 hours, ranked by annualized MPPM (gamma=10) over two 12-hour UTC splits, ties broken by lower max drawdown.
 

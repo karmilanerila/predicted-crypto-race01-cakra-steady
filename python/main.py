@@ -224,9 +224,9 @@ def cycle(st: dict) -> None:
         target_usd = eq * base_w * scale * tilt
         held_usd = pos.get(sym, {}).get("qty", 0) * price
         gap = target_usd - held_usd
-        if gap > max(2000.0, eq * 0.02):  # rebalance band avoids fee churn
-            # Cap single orders near the venue volume cap; top up next cycles.
-            place(st, sym, "buy", min(gap, 4500.0) / price,
+        if gap > max(1200.0, eq * 0.012):  # rebalance band avoids fee churn
+            # Cap single orders under the venue volume cap; top up next cycles.
+            place(st, sym, "buy", min(gap, 2000.0) / price,
                   f"target w={base_w*scale*tilt:.3f} r3={r3:.3f}")
         elif gap < -max(3000.0, eq * 0.035) and sym in pos:
             place(st, sym, "sell", min(abs(gap) / price, abs(pos[sym]["qty"])), "trim_overweight")
