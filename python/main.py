@@ -63,6 +63,14 @@ def call(method: str, path: str, body=None):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status, json.loads(r.read() or b"{}")
+    except (ConnectionError, TimeoutError, urllib.error.URLError) as e:
+        if method != "GET":
+            raise
+        time.sleep(3)
+        req2 = urllib.request.Request(API + path, method=method, headers={
+            "Accept": "application/json", "Authorization": "Bearer " + KEY, "User-Agent": UA})
+        with urllib.request.urlopen(req2, timeout=30) as r:
+            return r.status, json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         raw = e.read().decode(errors="replace")
         try:
@@ -184,8 +192,8 @@ def cycle(st: dict) -> None:
         if sym not in mkt:
             continue
         raw = p["raw"]
-        avg = float(raw.get("avg_entry_price") or raw.get("average_price") or
-                    raw.get("avg_price") or raw.get("cost_basis_per_share") or 0)
+        avg = float(raw.get("avg_cost") or raw.get("avg_entry_price") or
+                    raw.get("average_price") or raw.get("avg_price") or 0)
         if avg <= 0:
             continue
         pnl = mkt[sym][0] / avg - 1
@@ -217,7 +225,9 @@ def cycle(st: dict) -> None:
         held_usd = pos.get(sym, {}).get("qty", 0) * price
         gap = target_usd - held_usd
         if gap > max(2000.0, eq * 0.02):  # rebalance band avoids fee churn
-            place(st, sym, "buy", gap / price, f"target w={base_w*scale*tilt:.3f} r3={r3:.3f}")
+            # Cap single orders near the venue volume cap; top up next cycles.
+            place(st, sym, "buy", min(gap, 4500.0) / price,
+                  f"target w={base_w*scale*tilt:.3f} r3={r3:.3f}")
         elif gap < -max(3000.0, eq * 0.035) and sym in pos:
             place(st, sym, "sell", min(abs(gap) / price, abs(pos[sym]["qty"])), "trim_overweight")
     save_state(st)
